@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "db-schema-skill",
+  "displayName": "DB Schema Conventions",
+  "version": "1.0.0",
+  "description": "Applies a consistent column-ordering convention when creating tables, writing migrations, or adding columns to an existing schema.",
+  "author": {
+    "name": "Josh Butts",
+    "email": "josh@joshbutts.com",
+    "url": "https://github.com/jimbojsb"
+  },
+  "repository": "https://github.com/jimbojsb/db-schema-skill",
+  "license": "MIT",
+  "keywords": ["database", "schema", "migrations", "sql", "conventions", "column-ordering"]
+}
