@@ -1,16 +1,16 @@
 {
-  "name": "jimbojsb-plugins",
+  "name": "skills",
   "owner": {
     "name": "Josh Butts",
     "email": "josh@joshbutts.com",
     "url": "https://github.com/jimbojsb"
   },
-  "description": "Plugins published by jimbojsb.",
+  "description": "Skills published by jimbojsb.",
   "plugins": [
     {
-      "name": "db-schema-skill",
-      "source": "./",
-      "description": "Applies a consistent column-ordering convention when creating tables, writing migrations, or adding columns.",
+      "name": "db-schema",
+      "source": "./plugins/db-schema",
+      "description": "Consistent ordering and naming for database columns when creating tables, writing migrations, or adding columns.",
       "version": "1.0.0",
       "author": {
         "name": "Josh Butts"

@@ -1,9 +1,9 @@
 ---
-name: db-column-ordering
-description: Order columns in a consistent, predictable tier order when creating a database table, writing or editing a migration, or adding a column to an existing table. Use for any schema-definition work — raw SQL DDL, ORM migrations (Laravel, Rails, Django, Prisma, Drizzle, Alembic, EF Core), or schema files — in any SQL database.
+name: db-ordering-naming
+description: Order and name database columns consistently when creating a database table, writing or editing a migration, or adding a column to an existing table. Columns go in a fixed tier order, and primary and foreign keys follow a set naming pattern. Use for any schema-definition work — raw SQL DDL, ORM migrations (Laravel, Rails, Django, Prisma, Drizzle, Alembic, EF Core), or schema files — in any SQL database.
 ---
 
-# Database Column Ordering
+# Database Column Ordering and Naming
 
 Columns in a table are ordered by **tier**, not by the order they were thought of.
 The result is that any table in the schema can be read top-to-bottom the same way:
@@ -54,6 +54,20 @@ Both are strings; the difference is whether the column *identifies* the row.
   `name`, `title`, `slug`, `email`, `base_url`.
 - **Tier 6** — prose and free-form text the row *contains*: `description`,
   `content`, `notes`, `body`.
+
+## Naming
+
+Two naming rules, both attached to the first two tiers:
+
+- **Primary keys** are named `id`, unless there is a compelling reason not to —
+  it isn't a surrogate key, or it's part of a composite key.
+- **Foreign keys** are named `<other_table>_id` when no further context is
+  needed: `user_id` points at `users.id`. When context *is* needed, prepend it
+  rather than reshaping the name. A nullable "primary" relation to `users` is
+  `primary_user_id` — not `user_primary_id`, and not `primary_user`.
+
+Naming for tiers 3–7 isn't specified; follow whatever the surrounding schema
+already does.
 
 ## Worked example — a blog post table
 
@@ -107,7 +121,8 @@ For each column, in order — the first match wins:
 
 ## Non-goals
 
-This convention governs column *order* only. It does not dictate:
+This convention governs column *order*, plus naming for primary and foreign
+keys. It does not dictate:
 
 - indexing strategy
 - column data types

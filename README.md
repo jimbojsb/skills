@@ -1,13 +1,32 @@
-# db-schema-skill
+# skills
 
-A Claude Code plugin that teaches Claude a consistent **database column ordering
-convention**, so tables, migrations, and column additions come out in a
-predictable order instead of whatever order the columns were thought of.
+Claude Code skills published by [@jimbojsb](https://github.com/jimbojsb), served
+as a plugin marketplace named `skills`.
+
+```
+/plugin marketplace add jimbojsb/skills
+```
+
+## Plugins
+
+### `db-schema`
+
+Teaches Claude a consistent **column ordering and naming convention**, so tables,
+migrations, and column additions come out predictable instead of following
+whatever order the columns were thought of.
+
+```
+/plugin install db-schema@skills
+```
+
+Provides the `db-ordering-naming` skill. It's model-invoked — ask for a table or
+a migration and Claude loads it on its own; no need to name it. To run it
+explicitly: `/db-schema:db-ordering-naming`.
 
 Adapted from [Ralph's Database Column Organization](https://gist.github.com/ralphschindler/d40b61d4436ae8b6900f11757ef1f872)
 by Ralph Schindler.
 
-## The convention
+#### The convention
 
 Columns are grouped into seven tiers, in this order:
 
@@ -18,6 +37,9 @@ Columns are grouped into seven tiers, in this order:
 5. **Non-string attributes** — `star_rating`, `age`, `comment_count`
 6. **String attributes** — `description`, `content`, `notes`
 7. **Timestamps** — `created_at`, `updated_at`
+
+Primary keys are named `id`; foreign keys are named `<other_table>_id`, with any
+extra context prepended (`primary_user_id`).
 
 A blog post table:
 
@@ -38,34 +60,38 @@ than appending it — using positional syntax where the migration tool supports 
 and noting the intended position in a comment where it doesn't (Postgres, for
 example, can't reorder columns without a table rewrite).
 
-The convention covers column *order* only. It says nothing about indexing, data
-types, migration file naming, or which ORM you use.
+The convention covers order and key naming only. It says nothing about indexing,
+data types, migration file naming, or which ORM you use.
 
-## Install
+## Installing a skill without the plugin
 
-```
-/plugin marketplace add jimbojsb/db-schema-skill
-/plugin install db-schema-skill@jimbojsb-plugins
+A skill is just a directory with a `SKILL.md` in it. To use one without going
+through the marketplace, copy it into your personal or project skills directory:
+
+```bash
+git clone https://github.com/jimbojsb/skills.git /tmp/jimbojsb-skills
+cp -R /tmp/jimbojsb-skills/plugins/db-schema/skills/db-ordering-naming ~/.claude/skills/
 ```
 
-The skill is model-invoked: Claude loads it on its own when you ask for a table,
-a migration, or a new column. You can also run it explicitly:
+Use `.claude/skills/` instead of `~/.claude/skills/` to scope it to one project
+and check it into that repo. Copy the whole directory — `SKILL.md` links to files
+under `references/`.
 
-```
-/db-schema-skill:db-column-ordering
-```
+The tradeoff: same automatic behavior, but no `/plugin update` path, so you'll
+re-copy by hand when the convention changes.
 
 ## Layout
 
 ```
-.claude-plugin/
-  plugin.json
-  marketplace.json
-skills/
-  db-column-ordering/
-    SKILL.md
-    references/
-      column-ordering-source.md   # original gist, verbatim
+.claude-plugin/marketplace.json
+plugins/
+  db-schema/
+    .claude-plugin/plugin.json
+    skills/
+      db-ordering-naming/
+        SKILL.md
+        references/
+          column-ordering-source.md   # original gist, verbatim
 ```
 
 ## License
