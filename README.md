@@ -63,6 +63,27 @@ example, can't reorder columns without a table rewrite).
 The convention covers order and key naming only. It says nothing about indexing,
 data types, migration file naming, or which ORM you use.
 
+## Updates
+
+This marketplace is unversioned on purpose: with no `version` field in
+`plugin.json`, Claude Code resolves the version from the source commit, so every
+push here is picked up as an update. There is nothing to tag or bump.
+
+Third-party marketplaces have auto-update **off** by default, so out of the box
+you pull updates by hand:
+
+```
+/plugin marketplace update jimbojsb
+```
+
+To get them automatically instead, opt in once: run `/plugin`, go to the
+**Marketplaces** tab, select `jimbojsb`, and choose **Enable auto-update**.
+Claude Code then refreshes shortly after each session starts and prompts you to
+run `/reload-plugins` when something changed.
+
+Installing with the full `db-schema@jimbojsb` form always refreshes the
+marketplace first, so a fresh install gets current content either way.
+
 ## Installing a skill without the plugin
 
 A skill is just a directory with a `SKILL.md` in it. To use one without going

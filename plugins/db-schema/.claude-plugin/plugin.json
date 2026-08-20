@@ -2,7 +2,6 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "db-schema",
   "displayName": "DB Schema Conventions",
-  "version": "1.0.0",
   "description": "Consistent ordering and naming for database columns when creating tables, writing migrations, or adding columns.",
   "author": {
     "name": "Josh Butts",
@@ -11,5 +10,13 @@
   },
   "repository": "https://github.com/jimbojsb/skills",
   "license": "MIT",
-  "keywords": ["database", "schema", "migrations", "sql", "conventions", "column-ordering", "naming"]
+  "keywords": [
+    "database",
+    "schema",
+    "migrations",
+    "sql",
+    "conventions",
+    "column-ordering",
+    "naming"
+  ]
 }

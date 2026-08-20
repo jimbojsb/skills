@@ -11,7 +11,6 @@
       "name": "db-schema",
       "source": "./plugins/db-schema",
       "description": "Consistent ordering and naming for database columns when creating tables, writing migrations, or adding columns.",
-      "version": "1.0.0",
       "author": {
         "name": "Josh Butts"
       }
