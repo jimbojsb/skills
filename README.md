@@ -1,7 +1,7 @@
 # skills
 
 Claude Code skills published by [@jimbojsb](https://github.com/jimbojsb), served
-as a plugin marketplace named `skills`.
+as a plugin marketplace named `jimbojsb`.
 
 ```
 /plugin marketplace add jimbojsb/skills
@@ -16,7 +16,7 @@ migrations, and column additions come out predictable instead of following
 whatever order the columns were thought of.
 
 ```
-/plugin install db-schema@skills
+/plugin install db-schema@jimbojsb
 ```
 
 Provides the `db-ordering-naming` skill. It's model-invoked — ask for a table or

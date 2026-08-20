@@ -1,11 +1,11 @@
 {
-  "name": "skills",
+  "name": "jimbojsb",
   "owner": {
     "name": "Josh Butts",
     "email": "josh@joshbutts.com",
     "url": "https://github.com/jimbojsb"
   },
-  "description": "Skills published by jimbojsb.",
+  "description": "Claude Code plugins published by jimbojsb.",
   "plugins": [
     {
       "name": "db-schema",
